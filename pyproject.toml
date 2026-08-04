@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wane"
+dynamic = ["version"]
+description = "A terminal countdown timer that starts as a full circle and quietly wanes to nothing."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+keywords = ["timer", "countdown", "terminal", "tui", "cli", "pomodoro"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX",
+  "Programming Language :: Python :: 3",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/alirezatwk/Wane"
+Issues = "https://github.com/alirezatwk/Wane/issues"
+
+[project.scripts]
+wane = "wane.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[tool.hatch.version]
+path = "src/wane/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wane"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: end-to-end runs against a pseudo-terminal"]
+
+[tool.ruff]
+line-length = 108
+target-version = "py39"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
