@@ -27,7 +27,9 @@ def test_duration_is_parsed_from_the_positional_argument():
 @pytest.mark.parametrize("bad", ["banana", "0", "-5m"])
 def test_a_bad_duration_is_refused(bad):
     with pytest.raises(DurationError):
-        options_for(bad)
+        # ``--`` keeps a leading minus sign from being interpreted as an option,
+        # allowing this unit test to exercise duration validation consistently.
+        options_for("--", bad)
 
 
 def test_appearance_flags_are_carried_through():
